@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - Hospital Management</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .sidebar {
+      height: 100vh;
+      background-color: #343a40;
+      padding-top: 20px;
+    }
+    .sidebar a {
+      color: white;
+      display: block;
+      padding: 15px;
+      text-decoration: none;
+    }
+    .sidebar a:hover {
+      background-color: #495057;
+    }
+    .content {
+      padding: 20px;
+    }
+    .dashboard-card {
+      border-left: 5px solid #0d6efd;
+      padding: 15px;
+      background: white;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar -->
+    <nav class="col-md-2 sidebar">
+      <h4 class="text-white text-center mb-4">Admin Panel</h4>
+      <a href="#">Dashboard</a>
+      <a href="{% url 'manage_doctors' %}">Manage Doctors</a>
+      <a href="{% url 'manage_patients' %}">Manage Patients</a>
+      <a href="{% url 'manage_appointments' %}">Appointments</a>
+      <a href="{% url 'admin_feedback' %}">Feedback</a>
+      <a href="{% url 'admin_reports' %}">Reports</a>
+      <a href="{% url 'view_messages' %}">Contact Messages</a>
+
+      <a href="{% url 'admin_logout' %}" class="text-danger">Logout</a>
+    </nav>
+
+    <!-- Main content -->
+    <main class="col-md-10 content">
+      <h2 class="mb-4">Welcome, Admin</h2>
+
+      <!-- Stats Cards -->
+      <div class="row">
+        <div class="col-md-4">
+          <div class="dashboard-card">
+            <h5>Total Doctors</h5>
+            <p class="display-6">{{ total_doctors }}</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="dashboard-card">
+            <h5>Total Patients</h5>
+            <p class="display-6">{{ total_patients }}</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="dashboard-card">
+            <h5>Upcoming Appointments</h5>
+            <p class="display-6">{{ upcoming_appointments }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Appointments Table -->
+      <div class="dashboard-card">
+        <h5>Recent Appointments</h5>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Patient Name</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for appointment in recent_appointments %}
+              <tr>
+                <td>{{ appointment.name }}</td>
+                <td>{{ appointment.doctor.user.first_name }}</td>
+                <td>{{ appointment.date }}</td>
+                <td>
+                  {% if appointment.status == 'Confirmed' %}
+                    <span class="badge bg-success">Confirmed</span>
+                  {% elif appointment.status == 'Pending' %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                  {% else %}
+                    <span class="badge bg-danger">{{ appointment.status }}</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="4" class="text-center text-muted">No recent appointments found.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

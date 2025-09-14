@@ -1,0 +1,359 @@
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Appointments - Admin Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #eef2f7; }
+    .container { margin-top: 40px; }
+    .form-control, .btn { border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2 class="mb-4 text-primary">Manage Appointments</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-info alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %} -->
+
+  <!-- Add Appointment Form -->
+  <!-- <div class="card p-4 mb-4 shadow-sm">
+    <h5 class="mb-3">Schedule New Appointment</h5>
+    <form method="POST">
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="doctor_name" class="form-label">Select Doctor</label>
+          <input list="doctors" class="form-control" id="doctor_name" name="doctor_name" required>
+          <datalist id="doctors">
+            {% for doc in doctors %}
+              <option value="{{ doc.user.username }}">{{ doc.user.get_full_name }}</option>
+            {% endfor %}
+          </datalist>
+        </div>
+        <div class="col-md-6">
+          <label for="appointment_datetime" class="form-label">Appointment Date & Time</label>
+          <input type="datetime-local" class="form-control" id="appointment_datetime" name="appointment_datetime" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-success mt-3">Add Appointment</button>
+    </form>
+  </div>
+
+  <!- Appointment Table -->
+  <!-- <div class="card p-4 shadow-sm">
+    <h5 class="mb-3">Appointment List</h5>
+    <table class="table table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Date & Time</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for appt in appointments %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>
+            <strong>{{ appt.patient.user.get_full_name }}</strong><br>
+            <small>User ID: {{ appt.patient.user.id }}</small>
+          </td>
+          <td>
+            <strong>Dr. {{ appt.doctor.user.get_full_name }}</strong><br>
+            <small>User ID: {{ appt.doctor.user.id }}</small>
+          </td>
+          <td>{{ appt.date }} {{ appt.time }}</td>
+          <td>
+            <form method="POST" action="{% url 'delete_appointment' appt.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?');">Cancel</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="text-center">No appointments yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> working --> 
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Appointments - Admin Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #eef2f7; }
+    .container { margin-top: 40px; }
+    .form-control, .btn { border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2 class="mb-4 text-primary">Manage Appointments</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-info alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %} -->
+
+  <!-- Add Appointment Form -->
+  <!-- <div class="card p-4 mb-4 shadow-sm">
+    <h5 class="mb-3">Schedule New Appointment</h5>
+    <form method="POST">
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="doctor_name" class="form-label">Select Doctor</label>
+          <input list="doctors" class="form-control" id="doctor_name" name="doctor_name" required>
+          <datalist id="doctors">
+            {% for doc in doctors %}
+              <option value="{{ doc.user.username }}">{{ doc.user.get_full_name }}</option>
+            {% endfor %}
+          </datalist>
+        </div>
+        <div class="col-md-6">
+          <label for="appointment_datetime" class="form-label">Appointment Date & Time</label>
+          <input type="datetime-local" class="form-control" id="appointment_datetime" name="appointment_datetime" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-success mt-3">Add Appointment</button>
+    </form>
+  </div> -->
+
+  <!-- Appointment Table -->
+  <!-- <div class="card p-4 shadow-sm">
+    <h5 class="mb-3">Appointment List</h5>
+    <table class="table table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Date & Time</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for appt in appointments %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>
+            <strong>{{ appt.patient.user.get_full_name }}</strong><br>
+            <small>User ID: {{ appt.patient.user.id }}</small>
+          </td>
+          <td>
+            <strong>Dr. {{ appt.doctor.user.get_full_name }}</strong><br>
+            <small>User ID: {{ appt.doctor.user.id }}</small>
+          </td>
+          <td>{{ appt.date }} {{ appt.time }}</td>
+          <td>
+            {% if appt.status == 'cancelled' %}
+              <span class="badge bg-danger">Cancelled</span>
+            {% else %}
+              <span class="badge bg-success">{{ appt.status|capfirst }}</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if appt.status != 'cancelled' %}
+              <form method="POST" action="{% url 'delete_appointment' appt.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?');">Cancel</button>
+              </form>
+            {% else %}
+              <button class="btn btn-sm btn-secondary" disabled>Cancelled</button>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center">No appointments yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Appointments</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #eef2f7; }
+    .container { margin-top: 40px; }
+    .form-control, .btn { border-radius: 8px; }
+    .card { border-radius: 12px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2 class="mb-4 text-primary">Manage Appointments</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-info alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- Add Appointment Form -->
+  <div class="card p-4 mb-4 shadow-sm">
+    <h5 class="mb-3">Schedule New Appointment</h5>
+    <form method="POST">
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Select Doctor</label>
+          <input list="doctors" class="form-control" name="doctor_name" required>
+          <datalist id="doctors">
+            {% for doc in doctors %}
+              <option value="{{ doc.user.username }}">{{ doc.user.get_full_name }}</option>
+            {% endfor %}
+          </datalist>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Date & Time</label>
+          <input type="datetime-local" class="form-control" name="appointment_datetime" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-success mt-3">Add Appointment</button>
+    </form>
+  </div>
+
+  <!-- Appointment List Table -->
+  <div class="card p-4 shadow-sm">
+    <h5 class="mb-3">Appointment List</h5>
+    <table class="table table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Patient</th>
+          <th>Doctor</th>
+          <th>Date & Time</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for appt in appointments %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td><strong>{{ appt.patient.user.get_full_name }}</strong></td>
+          <td><strong>Dr. {{ appt.doctor.user.get_full_name }}</strong></td>
+          <td>{{ appt.date }} {{ appt.time }}</td>
+          <td>
+            {% if appt.status == 'cancelled' %}
+              <span class="badge bg-danger">Cancelled</span>
+            {% else %}
+              <span class="badge bg-success">{{ appt.status|capfirst }}</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if appt.status != 'cancelled' and request.user == appt.patient.user %}
+              <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#editModal{{ appt.id }}">Edit</button>
+              <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ appt.id }}">Delete</button>
+            {% else %}
+              <span class="text-muted">No Action</span>
+            {% endif %}
+          </td>
+        </tr>
+
+        <!-- Edit Modal -->
+        <div class="modal fade" id="editModal{{ appt.id }}" tabindex="-1" aria-labelledby="editModalLabel{{ appt.id }}" aria-hidden="true">
+          <div class="modal-dialog">
+            <form method="POST">
+              {% csrf_token %}
+              <input type="hidden" name="edit_id" value="{{ appt.id }}">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title">Edit Appointment</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  <label class="form-label">Doctor</label>
+                  <input list="doctors" class="form-control" name="doctor_name" value="{{ appt.doctor.user.username }}" required>
+                  <label class="form-label mt-3">Date & Time</label>
+                  <input type="datetime-local" class="form-control" name="appointment_datetime"
+                         value="{{ appt.date|date:'Y-m-d' }}T{{ appt.time|time:'H:i' }}" required>
+                </div>
+                <div class="modal-footer">
+                  <button type="submit" class="btn btn-success">Save</button>
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Delete Modal -->
+        <div class="modal fade" id="deleteModal{{ appt.id }}" tabindex="-1" aria-labelledby="deleteModalLabel{{ appt.id }}" aria-hidden="true">
+          <div class="modal-dialog">
+            <form method="POST">
+              {% csrf_token %}
+              <input type="hidden" name="delete_id" value="{{ appt.id }}">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title">Cancel Appointment</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  Are you sure you want to cancel the appointment with Dr. {{ appt.doctor.user.get_full_name }}?
+                </div>
+                <div class="modal-footer">
+                  <button type="submit" class="btn btn-danger">Yes, Cancel</button>
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

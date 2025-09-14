@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Appointments</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f0f4f8, #ffffff);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .top-bar {
+      background-color: #003865;
+      color: #fff;
+      padding: 5px 0;
+      font-size: 14px;
+    }
+
+    .navbar {
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar-brand {
+      font-size: 28px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      color: #003865 !important;
+    }
+
+    .card {
+      margin-bottom: 150px;
+     
+      border: none;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+      
+      background-color: #007bff;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 500;
+      text-align: center;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .table {
+      margin: 0;
+    }
+
+    .table thead {
+      background-color: #f1f1f1;
+    }
+
+    .table th {
+      font-weight: 600;
+    }
+
+    .bi-calendar-check-fill {
+      font-size: 1.2rem;
+    }
+
+    footer {
+      background-color: #003865;
+      color: white;
+      padding: 30px 0;
+    }
+
+    .footer-link a {
+      color: #fff;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+
+    .footer-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar text-center">
+    <div class="container d-flex justify-content-between">
+      <div><i class="fas fa-envelope"></i> info@docnow.com | <i class="fas fa-map-marker-alt"></i> C-708, Noida Sector 37</div>
+      <div><strong>Emergency:</strong> +91 2147483647</div>
+    </div>
+  </div>
+   
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+    <div class="container">
+      <a class="navbar-brand"><i class="fas fa-stethoscope"></i> DocNow</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'appointment-booking' %}">Patient Reg</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'department' %}">Department</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'patient-reviews' %}">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Appointment Card -->
+  <div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card w-100" style="max-width: 900px;">
+      <div class="card-header">
+        <i class="bi bi-calendar-check-fill me-2"></i>My Appointments
+      </div>
+      <div class="card-body p-4">
+        <table class="table table-bordered text-center">
+          <thead>
+            <tr>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for appointment in appointments %}
+              <tr>
+                <td>
+                  {% if appointment.doctor.user.get_full_name %}
+                    {{ appointment.doctor.user.get_full_name }}
+                  {% else %}
+                    {{ appointment.doctor.user.username }}
+                  {% endif %}
+                </td>
+                <td>{{ appointment.date }}</td>
+                <td>{{ appointment.time }}</td>
+                <td>{{ appointment.status }}</td>
+                <td>
+                  <a href="{% url 'cancel_appointment' appointment.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to cancel this appointment?');">Cancel</a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="5" class="text-center">No appointments found.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
