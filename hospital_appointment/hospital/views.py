@@ -30,8 +30,9 @@ def send_sms_to_patient(phone, name, date, time):
     if not phone.startswith('+'):
         phone = '+91' + phone
         print(phone)
-    account_sid = 'ACe4ccf806fb37c4eb8bff67d11668c00a'  # 🔁 Replace with real Twilio SID
-    auth_token = 'b31fd169e261767a11bc335bd4dd188f'    # 🔁 Replace with real Twilio token
+    TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxx
+TWILIO_AUTH_TOKEN=xxxxxxxxxxxxxxxxxxxx
+
     client = Client(account_sid, auth_token)
 
     message_body = f"Hello {name}, your appointment has been confirmed on {date} at {time}."
